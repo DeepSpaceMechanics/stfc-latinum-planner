@@ -8,6 +8,7 @@
     :root {
       --bg-main: #0B0F17;
       --bg-card: #131A26;
+      --bg-card-hover: #182233;
       --bg-input: #0E1420;
       --border: #243044;
       --text-primary: #E6EDF3;
@@ -19,27 +20,25 @@
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-primary);
       line-height: 1.6;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 48px;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .container { max-width: 860px; margin: 0 auto; }
 
     .top-nav {
-      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .back-link {
@@ -47,10 +46,19 @@
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .back-link:hover {
-      text-decoration: underline;
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
     }
 
     header {
@@ -70,25 +78,10 @@
       font-weight: 600;
     }
 
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
+    h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+    .subtitle { font-size: 0.95rem; color: var(--text-secondary); }
 
-    .subtitle {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 
     .tab-btn {
       flex: 1;
@@ -104,26 +97,12 @@
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--accent-cyan);
-    }
+    .tab-btn:hover { color: var(--text-primary); border-color: var(--accent-cyan); }
+    .tab-btn.active { background-color: #182436; color: var(--accent-cyan); border-color: var(--accent-cyan); }
 
-    .tab-btn.active {
-      background-color: #182436;
-      color: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Cards */
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -132,27 +111,10 @@
       margin-bottom: 18px;
     }
 
-    .card h2 {
-      font-size: 1.15rem;
-      color: var(--accent-cyan);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
+    .card h2 { font-size: 1.15rem; color: var(--accent-cyan); margin-bottom: 12px; font-weight: 600; }
+    .card h3 { font-size: 1rem; color: var(--accent-amber); margin: 16px 0 8px; font-weight: 600; }
+    .helper-text { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; }
 
-    .card h3 {
-      font-size: 1rem;
-      color: var(--accent-amber);
-      margin: 16px 0 8px;
-      font-weight: 600;
-    }
-
-    .helper-text {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    /* Forms */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -160,20 +122,10 @@
       margin-bottom: 14px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
 
-    label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    input[type="number"],
-    select {
+    input[type="number"], select {
       width: 100%;
       padding: 10px 12px;
       background-color: var(--bg-input);
@@ -183,13 +135,11 @@
       font-size: 1rem;
     }
 
-    input[type="number"]:focus,
-    select:focus {
+    input[type="number"]:focus, select:focus {
       outline: 2px solid var(--accent-cyan);
       border-color: transparent;
     }
 
-    /* Alerts */
     .alert {
       padding: 12px 14px;
       border-radius: 8px;
@@ -198,31 +148,11 @@
       border: 1px solid transparent;
     }
 
-    .alert-ok {
-      background-color: rgba(92, 184, 138, 0.12);
-      border-color: rgba(92, 184, 138, 0.4);
-      color: #A6E3C3;
-    }
+    .alert-ok { background-color: rgba(92, 184, 138, 0.12); border-color: rgba(92, 184, 138, 0.4); color: #A6E3C3; }
+    .alert-danger { background-color: rgba(217, 107, 107, 0.14); border-color: rgba(217, 107, 107, 0.45); color: #F2B5B5; }
+    .alert-info { background-color: rgba(86, 180, 211, 0.12); border-color: rgba(86, 180, 211, 0.35); color: #BCE6F5; }
+    .alert-warn { background-color: rgba(229, 169, 82, 0.12); border-color: rgba(229, 169, 82, 0.4); color: #F3D19B; }
 
-    .alert-danger {
-      background-color: rgba(217, 107, 107, 0.14);
-      border-color: rgba(217, 107, 107, 0.45);
-      color: #F2B5B5;
-    }
-
-    .alert-info {
-      background-color: rgba(86, 180, 211, 0.12);
-      border-color: rgba(86, 180, 211, 0.35);
-      color: #BCE6F5;
-    }
-
-    .alert-warn {
-      background-color: rgba(229, 169, 82, 0.12);
-      border-color: rgba(229, 169, 82, 0.4);
-      color: #F3D19B;
-    }
-
-    /* Results */
     .results-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -245,12 +175,7 @@
       margin-bottom: 4px;
     }
 
-    .stat-value {
-      font-size: 1.38rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-    }
-
+    .stat-value { font-size: 1.38rem; font-weight: 700; color: var(--accent-cyan); }
     .stat-value.amber { color: var(--accent-amber); }
     .stat-value.green { color: var(--accent-green); }
     .stat-value.red { color: var(--accent-red); }
@@ -273,37 +198,12 @@
       overflow: hidden;
     }
 
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent-green);
-      transition: width 0.25s ease;
-    }
+    .progress-bar { height: 100%; width: 0%; background-color: var(--accent-green); transition: width 0.25s ease; }
 
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--accent-amber);
-      font-weight: 600;
-      background-color: var(--bg-input);
-      white-space: nowrap;
-    }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent-amber); font-weight: 600; background-color: var(--bg-input); white-space: nowrap; }
 
     .pill {
       display: inline-block;
@@ -319,14 +219,8 @@
     .pill-rom { color: #86EFAC; background: rgba(92,184,138,0.15); border-color: rgba(92,184,138,0.35); }
     .pill-neu { color: #FCD34D; background: rgba(229,169,82,0.15); border-color: rgba(229,169,82,0.35); }
 
-    ul.clean-list {
-      padding-left: 20px;
-      color: var(--text-primary);
-    }
-
-    ul.clean-list li {
-      margin-bottom: 8px;
-    }
+    ul.clean-list { padding-left: 20px; color: var(--text-primary); }
+    ul.clean-list li { margin-bottom: 8px; }
 
     footer {
       margin-top: 28px;
@@ -337,38 +231,39 @@
       color: var(--text-secondary);
     }
 
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .kofi-btn {
       display: inline-block;
-      margin-bottom: 14px;
-      padding: 10px 20px;
-      background-color: #182436;
+      padding: 9px 16px;
+      background-color: rgba(229, 169, 82, 0.14);
       color: var(--accent-amber);
       border: 1px solid var(--accent-amber);
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
-    .kofi-btn:hover {
-      background-color: rgba(229, 169, 82, 0.14);
-    }
-
-    .disclaimer {
-      max-width: 700px;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
+    .kofi-btn:hover { background-color: rgba(229, 169, 82, 0.24); }
+    .disclaimer { max-width: 700px; margin: 0 auto; line-height: 1.5; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-nav">
+    <nav class="top-nav">
       <a class="back-link" href="https://deepspacemechanics.github.io/">&larr; Back to Deep Space Mechanics Hub</a>
-    </div>
+      <a class="back-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=dvor-feesha">Inspect D'Vor Feesha in Ship Atlas &rarr;</a>
+    </nav>
 
     <header>
-      <div class="brand-tag">Deep Space Mechanics</div>
+      <div class="brand-tag">Deep Space Mechanics &bull; Tool #3</div>
       <h1>Concentrated Latinum Mining Planner</h1>
       <p class="subtitle">D'Vor Feesha cargo &amp; OPC timers, mining rate estimator, and all 25 Concentrated Latinum systems (Ops 35+)</p>
     </header>
@@ -409,12 +304,12 @@
           <div class="field">
             <label for="node-size">Target Node Size</label>
             <select id="node-size" onchange="calculateMining()">
-              <option value="60000">60,000 (Lv 36 — Warp 38)</option>
-              <option value="84000">84,000 (Lv 38–39 — Warp 39–48)</option>
-              <option value="168000" selected>168,000 (Lv 41–43 — Warp 70–80)</option>
-              <option value="235200">235,200 (Lv 44–49 — Warp 110–160)</option>
-              <option value="705600">705,600 (Lv 51–53 — Warp 205–255)</option>
-              <option value="987840">987,840 (Lv 55 Tarna — Warp 320)</option>
+              <option value="60000">60,000 (Lv 36 &mdash; Warp 38)</option>
+              <option value="84000">84,000 (Lv 38&ndash;39 &mdash; Warp 39&ndash;48)</option>
+              <option value="168000" selected>168,000 (Lv 41&ndash;43 &mdash; Warp 70&ndash;80)</option>
+              <option value="235200">235,200 (Lv 44&ndash;49 &mdash; Warp 110&ndash;160)</option>
+              <option value="705600">705,600 (Lv 51&ndash;53 &mdash; Warp 205&ndash;255)</option>
+              <option value="987840">987,840 (Lv 55 Tarna &mdash; Warp 320)</option>
             </select>
           </div>
         </div>
@@ -472,14 +367,14 @@
             <select id="est-node-rate" onchange="estimateRate()">
               <option value="50">50 / hr (Lv 36 Standard)</option>
               <option value="100">100 / hr (Lv 36 Rich 2x Node)</option>
-              <option value="53">53 / hr (Lv 38–39 Standard)</option>
-              <option value="106">106 / hr (Lv 38–39 Rich 2x Node)</option>
-              <option value="55" selected>55 / hr (Lv 41–43 Standard)</option>
-              <option value="110">110 / hr (Lv 41–43 Rich 2x Node)</option>
-              <option value="57">57 / hr (Lv 44–49 Standard)</option>
-              <option value="114">114 / hr (Lv 44–49 Rich 2x Node)</option>
-              <option value="58">58 / hr (Lv 51–53 Standard)</option>
-              <option value="116">116 / hr (Lv 51–53 Rich 2x Node)</option>
+              <option value="53">53 / hr (Lv 38&ndash;39 Standard)</option>
+              <option value="106">106 / hr (Lv 38&ndash;39 Rich 2x Node)</option>
+              <option value="55" selected>55 / hr (Lv 41&ndash;43 Standard)</option>
+              <option value="110">110 / hr (Lv 41&ndash;43 Rich 2x Node)</option>
+              <option value="57">57 / hr (Lv 44&ndash;49 Standard)</option>
+              <option value="114">114 / hr (Lv 44&ndash;49 Rich 2x Node)</option>
+              <option value="58">58 / hr (Lv 51&ndash;53 Standard)</option>
+              <option value="116">116 / hr (Lv 51&ndash;53 Rich 2x Node)</option>
               <option value="59">59 / hr (Lv 55 Tarna Standard)</option>
               <option value="118">118 / hr (Lv 55 Tarna Rich 2x Node)</option>
             </select>
@@ -565,7 +460,7 @@
 
         <h3>D'Vor Scrap &rarr; Feesha Blueprint Unlock (Ops 35+)</h3>
         <p class="helper-text">
-          Scrap your original Ferengi D'Vor at Ops 35+ to earn <strong>D'Vor Advanced Data Cores</strong> (120 blueprints required at Shipyard 35). Scrapping at Tier 9 (Level 41+) gives the full unlock in one go.
+          Scrap your original <a href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=dvor" style="color: var(--accent-cyan); font-weight: 600;">Ferengi D'Vor</a> at Ops 35+ to earn <strong>D'Vor Advanced Data Cores</strong> (120 blueprints required at Shipyard 35). Scrapping at Tier 9 (Level 41+) gives the full unlock in one go.
         </p>
         <div class="table-wrap">
           <table>
@@ -576,11 +471,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Tier 1 – 5 (Lv 1–25)</td><td>0 Cores</td></tr>
-              <tr><td>Tier 6 (Lv 26–30)</td><td>12 Cores</td></tr>
-              <tr><td>Tier 7 (Lv 31–35)</td><td>30 Cores</td></tr>
-              <tr><td>Tier 8 (Lv 36–40)</td><td>60 Cores</td></tr>
-              <tr><td><strong>Tier 9 (Lv 41–45)</strong></td><td><strong>120 Cores (Full Feesha Unlock)</strong></td></tr>
+              <tr><td>Tier 1 &ndash; 5 (Lv 1&ndash;25)</td><td>0 Cores</td></tr>
+              <tr><td>Tier 6 (Lv 26&ndash;30)</td><td>12 Cores</td></tr>
+              <tr><td>Tier 7 (Lv 31&ndash;35)</td><td>30 Cores</td></tr>
+              <tr><td>Tier 8 (Lv 36&ndash;40)</td><td>60 Cores</td></tr>
+              <tr><td><strong>Tier 9 (Lv 41&ndash;45)</strong></td><td><strong>120 Cores (Full Feesha Unlock)</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -614,17 +509,21 @@
     </section>
 
     <footer>
-      <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">
-        Fuel the Warp Core on Ko-fi
-      </a>
+      <div class="footer-actions">
+        <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 G4&ndash;G7 Companion Pack (v2.0)</a>
+        <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Fuel the Warp Core on Ko-fi</a>
+        <a class="back-link" href="https://deepspacemechanics.github.io/">All 5 Free STFC Tools</a>
+        <a class="back-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=dvor-feesha">D'Vor Feesha Profile</a>
+        <a class="back-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Briefings</a>
+      </div>
       <p class="disclaimer">
-        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek™ Fleet Command is © 2026 Scopely. TM &amp; © CBS Studios Inc. © 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
+        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek&trade; Fleet Command is &copy; 2026 Scopely. TM &amp; &copy; CBS Studios Inc. &copy; 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
       </p>
     </footer>
   </div>
 
   <script>
-    const CLAT_SYSTEMS = [
+    var CLAT_SYSTEMS = [
       { name: "Iapedes", level: 36, warp: 38, faction: "Romulan", size: 60000, rate: "50 / 100" },
       { name: "Quv Qeb", level: 36, warp: 38, faction: "Klingon", size: 60000, rate: "50 / 100" },
       { name: "Sirius", level: 36, warp: 38, faction: "Federation", size: 60000, rate: "50 / 100" },
@@ -652,11 +551,11 @@
       { name: "Tarna", level: 55, warp: 320, faction: "Neutral", size: 987840, rate: "59 / 118" }
     ];
 
-    let lastEstimatedRate = 45000;
+    var lastEstimatedRate = 45000;
 
     function switchTab(tabId, btn) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => {
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
         b.classList.remove("active");
         b.setAttribute("aria-selected", "false");
       });
@@ -667,26 +566,26 @@
 
     function formatDuration(hours) {
       if (!isFinite(hours) || hours <= 0) return "0m";
-      const totalMins = Math.round(hours * 60);
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
+      var totalMins = Math.round(hours * 60);
+      var h = Math.floor(totalMins / 60);
+      var m = totalMins % 60;
       if (h === 0) return m + "m";
       if (m === 0) return h + "h";
       return h + "h " + m + "m";
     }
 
     function calculateMining() {
-      const rate = Math.max(1, Number(document.getElementById("mining-rate").value) || 1);
-      const totalCargo = Math.max(1, Number(document.getElementById("total-cargo").value) || 1);
-      const rawPC = Math.max(0, Number(document.getElementById("protected-cargo").value) || 0);
-      const pc = Math.min(totalCargo, rawPC);
-      const nodeSize = Math.max(1, Number(document.getElementById("node-size").value) || 1);
+      var rate = Math.max(1, Number(document.getElementById("mining-rate").value) || 1);
+      var totalCargo = Math.max(1, Number(document.getElementById("total-cargo").value) || 1);
+      var rawPC = Math.max(0, Number(document.getElementById("protected-cargo").value) || 0);
+      var pc = Math.min(totalCargo, rawPC);
+      var nodeSize = Math.max(1, Number(document.getElementById("node-size").value) || 1);
 
-      const opcHours = pc / rate;
-      const fullHours = totalCargo / rate;
-      const nodeHours = nodeSize / rate;
-      const unprotected = Math.max(0, totalCargo - pc);
-      const pcPct = Math.min(100, (pc / totalCargo) * 100);
+      var opcHours = pc / rate;
+      var fullHours = totalCargo / rate;
+      var nodeHours = nodeSize / rate;
+      var unprotected = Math.max(0, totalCargo - pc);
+      var pcPct = Math.min(100, (pc / totalCargo) * 100);
 
       document.getElementById("res-opc-time").textContent = formatDuration(opcHours);
       document.getElementById("res-full-time").textContent = formatDuration(fullHours);
@@ -695,7 +594,7 @@
       document.getElementById("res-pc-pct").textContent = pcPct.toFixed(1) + "% protected";
       document.getElementById("bar-pc").style.width = pcPct.toFixed(1) + "%";
 
-      const advice = document.getElementById("mining-advice");
+      var advice = document.getElementById("mining-advice");
       if (pc >= nodeSize) {
         advice.className = "alert alert-ok";
         advice.innerHTML = "<strong>Zero-Node Safe:</strong> Your Protected Cargo (" + pc.toLocaleString() + ") covers the entire " + nodeSize.toLocaleString() + " node. You can clear the whole mine in <strong>" + formatDuration(nodeHours) + "</strong> without going OPC.";
@@ -709,12 +608,12 @@
     }
 
     function estimateRate() {
-      const shipBonus = Number(document.getElementById("est-level").value) || 0;
-      const nodeBase = Number(document.getElementById("est-node-rate").value) || 50;
-      const extraBonus = Math.max(0, Number(document.getElementById("est-extra-bonus").value) || 0);
+      var shipBonus = Number(document.getElementById("est-level").value) || 0;
+      var nodeBase = Number(document.getElementById("est-node-rate").value) || 50;
+      var extraBonus = Math.max(0, Number(document.getElementById("est-extra-bonus").value) || 0);
 
-      const totalBonusPct = shipBonus + extraBonus;
-      const estHourly = Math.round(nodeBase * (1 + totalBonusPct / 100));
+      var totalBonusPct = shipBonus + extraBonus;
+      var estHourly = Math.round(nodeBase * (1 + totalBonusPct / 100));
       lastEstimatedRate = estHourly;
 
       document.getElementById("res-est-rate").textContent = estHourly.toLocaleString() + " / hr";
@@ -728,36 +627,36 @@
     }
 
     function factionPill(faction) {
-      if (faction === "Federation") return "<span class=\"pill pill-fed\">Federation</span>";
-      if (faction === "Klingon") return "<span class=\"pill pill-kli\">Klingon</span>";
-      if (faction === "Romulan") return "<span class=\"pill pill-rom\">Romulan</span>";
-      return "<span class=\"pill pill-neu\">Neutral</span>";
+      if (faction === "Federation") return '<span class="pill pill-fed">Federation</span>';
+      if (faction === "Klingon") return '<span class="pill pill-kli">Klingon</span>';
+      if (faction === "Romulan") return '<span class="pill pill-rom">Romulan</span>';
+      return '<span class="pill pill-neu">Neutral</span>';
     }
 
     function renderSystems() {
-      const maxWarp = Math.max(0, Number(document.getElementById("warp-input").value) || 0);
-      const faction = document.getElementById("faction-filter").value;
-      const tbody = document.getElementById("systems-body");
-      const summary = document.getElementById("systems-summary");
+      var maxWarp = Math.max(0, Number(document.getElementById("warp-input").value) || 0);
+      var faction = document.getElementById("faction-filter").value;
+      var tbody = document.getElementById("systems-body");
+      var summary = document.getElementById("systems-summary");
 
-      const filtered = CLAT_SYSTEMS.filter(s => {
-        const warpOk = s.warp <= maxWarp;
-        const facOk = faction === "all" || s.faction === faction;
+      var filtered = CLAT_SYSTEMS.filter(function(s) {
+        var warpOk = s.warp <= maxWarp;
+        var facOk = faction === "all" || s.faction === faction;
         return warpOk && facOk;
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = "<tr><td colspan=\"6\" style=\"color: var(--text-secondary); text-align:center;\">No Concentrated Latinum systems match that warp range and faction filter. Entry systems start at Warp 38.</td></tr>";
+        tbody.innerHTML = '<tr><td colspan="6" style="color: var(--text-secondary); text-align:center;">No Concentrated Latinum systems match that warp range and faction filter. Entry systems start at Warp 38.</td></tr>';
         summary.className = "alert alert-warn";
         summary.innerHTML = "<strong>Out of Range:</strong> Minimum warp range for Concentrated Latinum is <strong>Warp 38</strong> (Iapedes, Quv Qeb, Sirius).";
         return;
       }
 
-      const best = filtered[filtered.length - 1];
+      var best = filtered[filtered.length - 1];
       summary.className = "alert alert-info";
-      summary.innerHTML = "<strong>" + filtered.length + " system(s) reachable</strong> at Warp " + maxWarp.toLocaleString() + ". Largest reachable nodes: <strong>" + best.name + " (Lv " + best.level + ")</strong> — " + best.size.toLocaleString() + " per node.";
+      summary.innerHTML = "<strong>" + filtered.length + " system(s) reachable</strong> at Warp " + maxWarp.toLocaleString() + ". Largest reachable nodes: <strong>" + best.name + " (Lv " + best.level + ")</strong> &mdash; " + best.size.toLocaleString() + " per node.";
 
-      tbody.innerHTML = filtered.map(s => {
+      tbody.innerHTML = filtered.map(function(s) {
         return "<tr>" +
           "<td><strong>" + s.name + "</strong></td>" +
           "<td>Lv " + s.level + "</td>" +
@@ -769,10 +668,21 @@
       }).join("");
     }
 
-    // Initialize
     calculateMining();
     estimateRate();
     renderSystems();
+  </script>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="ko-fi.com/deepspacemechanics"]');
+      if (link && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: 'outbound-kofi' + (link.href.indexOf('/shop') !== -1 ? '-shop' : '-tip'),
+          title: 'Ko-fi Click: ' + (link.textContent || '').trim(),
+          event: true
+        });
+      }
+    });
   </script>
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
