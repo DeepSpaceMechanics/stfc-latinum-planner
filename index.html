@@ -33,15 +33,6 @@
 
     .container { max-width: 860px; margin: 0 auto; }
 
-    .top-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
     .back-link {
       color: var(--accent-cyan);
       text-decoration: none;
@@ -254,6 +245,8 @@
 
     .kofi-btn:hover { background-color: rgba(229, 169, 82, 0.24); }
     .disclaimer { max-width: 700px; margin: 0 auto; line-height: 1.5; }
+
+    .dsm-discord-row { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -340,6 +333,9 @@
         </div>
 
         <div id="mining-advice" class="alert alert-info"></div>
+        <div class="dsm-discord-row">
+          <button type="button" class="dsm-discord-btn" onclick="copyLatinumDiscord(this)">Copy Feesha OPC Timer for Discord</button>
+        </div>
       </div>
 
       <div class="card">
@@ -510,7 +506,7 @@
       <div class="footer-actions">
         <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 G4&ndash;G7 Companion Pack (v2.0)</a>
         <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Fuel the Warp Core on Ko-fi</a>
-        <a class="back-link" href="https://deepspacemechanics.github.io/">All 5 Free STFC Tools</a>
+        <a class="back-link" href="https://deepspacemechanics.github.io/">All 6 Free STFC Tools</a>
         <a class="back-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=dvor-feesha">D'Vor Feesha Profile</a>
         <a class="back-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Briefings</a>
       </div>
@@ -666,12 +662,25 @@
       }).join("");
     }
 
+    function copyLatinumDiscord(btn) {
+      var rate = Number(document.getElementById("mining-rate").value || 0).toLocaleString();
+      var opc = document.getElementById("res-opc-time").textContent;
+      var full = document.getElementById("res-full-time").textContent;
+      var nodeT = document.getElementById("res-node-time").textContent;
+      var nodeSel = document.getElementById("node-size");
+      var nodeTxt = nodeSel.options[nodeSel.selectedIndex].text;
+      var msg = "**STFC D'Vor Feesha Concentrated Latinum Timer**\n" +
+        "• **Mining Rate:** " + rate + " C-Lat/hr | **Node:** " + nodeTxt + "\n" +
+        "• **Safe Reset (Hits OPC):** **" + opc + "** | **Full Cargo:** " + full + " | **Zero Node:** " + nodeT;
+      if (window.DSM) window.DSM.copyForDiscord(msg);
+    }
+
     calculateMining();
     estimateRate();
     renderSystems();
   </script>
   <script src="https://deepspacemechanics.github.io/assets/dsm-shared.js"></script>
-<script>DSM.renderNav("dsmNavHost", "latinum");</script>
+  <script>DSM.renderNav("dsmNavHost", "latinum");</script>
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
